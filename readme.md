@@ -1,31 +1,66 @@
-Expense Tracker
+# 💰 Expense Tracker
 
-Features
-- Add expenses
-- Edit expenses
-- Delete expenses
-- Calculate total spending
-- Category summary
-- Save data with localStorage
+A clean and modern Expense Tracker built with HTML, CSS and JavaScript.
 
-Built With
-- HTML
-- CSS
-- JavaScript
+## Features
 
-Concepts Practiced
+- ✅ Add expenses
+- ✅ Edit expenses
+- ✅ Delete expenses
+- ✅ Search expenses
+- ✅ Category summary
+- ✅ Total calculation
+- ✅ Local Storage
+- ✅ Clear all expenses
+- ✅ Responsive design
+
+---
+
+## Technologies
+
+- HTML5
+- CSS3
+- JavaScript (ES6)
+
+---
+
+## JavaScript Concepts Practiced
+
 - Arrays
 - Objects
-- forEach()
+- DOM Manipulation
+- Event Listeners
+- Functions
+- CRUD Operations
 - filter()
 - find()
 - reduce()
-- localStorage
-- DOM Manipulation
-- Event Listeners
+- Object.entries()
+- Array Destructuring
+- Local Storage
+- JSON.stringify()
+- JSON.parse()
 
-Future Improvements
+---
+
+## Future Improvements
+
+- Expense charts
+- Monthly reports
 - Dark Mode
-- Monthly Reports
-- Charts
-- Export to CSV
+- Export to CSV/PDF
+- Multiple currencies
+
+---
+
+## Screenshot
+
+![alt text](images/screenshot1.png)
+![alt text](images/screenshot2.png)
+![alt text](images/screenshot3.png)
+
+---
+
+## Live Demo
+
+(Add Netlify link)

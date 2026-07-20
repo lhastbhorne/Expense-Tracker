@@ -15,7 +15,7 @@ body {
 
 .container {
   width: 100%;
-  max-width: 500px;
+  max-width: 600px;
   background: white;
   padding: 30px;
   border-radius: 16px;
@@ -80,46 +80,82 @@ li {
   align-items: center;
 }
 
+li:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+}
 
 .expense-info strong {
   font-size: 18px;
 }
 
-
 .expense-info p {
   margin: 8px 0;
   font-weight: bold;
+  font-size: 18px;
+  color: #2563eb;
 }
-
 
 .expense-info small {
   color: #6b7280;
 }
-
 
 .actions {
   display: flex;
   gap: 10px;
 }
 
-
 .actions button {
   width: auto;
   padding: 8px 14px;
 }
 
-
 .actions button:first-child {
   background: #2563eb;
 }
-
 
 .actions button:last-child {
   background: #dc2626;
 }
 
+button,
+input,
+select,
+li {
+  transition: all 0.25s ease;
+}
 
 #total {
   margin-top: 25px;
   text-align: center;
+}
+
+#categorySummary p{
+    display:flex;
+    justify-content:space-between;
+    background:#f8fafc;
+    padding:12px;
+    border-radius:8px;
+    margin:8px 0;
+}
+
+#total{
+    font-size:28px;
+    font-weight:bold;
+    color:#2563eb;
+}
+
+button:disabled{
+    opacity:.5;
+    cursor:not-allowed;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+#searchExpense {
+  margin-top: 25px;
 }

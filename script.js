@@ -4,6 +4,9 @@ const category = document.getElementById("category");
 const addExpense = document.getElementById("addExpense");
 const expenseList = document.getElementById("expenseList");
 const total = document.getElementById("total");
+const categorySummary = document.getElementById("categorySummary");
+const searchExpense = document.getElementById("searchExpense");
+const clearExpenses = document.getElementById("clearExpenses");
 
 let expenses = [];
 let editingExpenseId = null;
@@ -11,6 +14,12 @@ let editingExpenseId = null;
 function updateUI() {
   renderExpenses();
   calculateTotal();
+  calculateCategoryTotals();
+  clearExpenses.disabled = expenses.length === 0;
+}
+
+function formatCurrency(amount) {
+  return `₦${amount.toLocaleString()}`;
 }
 
 function saveExpenses() {
@@ -23,10 +32,15 @@ function getExpenses() {
     expenses = JSON.parse(savedExpenses);
   }
 }
-function renderExpenses() {
-  expenseList.innerHTML = "";
 
-  expenses.forEach((expense) => {
+function renderExpenses(expensesToDisplay = expenses) {
+  expenseList.innerHTML = "";
+  if (expenses.length === 0) {
+    expenseList.innerHTML = "<p>No expenses yet. Add your first expense.</p>";
+  } else {
+    expenseList.innerHTML = "<p>No matching expenses found.</p>";
+  }
+  expensesToDisplay.forEach((expense) => {
     const li = document.createElement("li");
     const expenseInfo = document.createElement("div");
     expenseInfo.classList.add("expense-info");
@@ -38,7 +52,7 @@ function renderExpenses() {
 
     expenseInfo.innerHTML = `
     <strong>${expense.name}</strong>
-    <p>₦${expense.amount.toLocaleString()}</p>
+    <p>${formatCurrency(expense.amount)}</p>
     <small>${expense.category}</small>
   `;
 
@@ -52,12 +66,13 @@ function renderExpenses() {
     li.appendChild(actions);
 
     deleteBtn.addEventListener("click", () => {
-      expenses = expenses.filter((currentExpense) => {
-        return currentExpense.id !== expense.id;
-      });
-      saveExpenses();
-      renderExpenses();
-      calculateTotal();
+      if (confirm("Delete this expense?")) {
+        expenses = expenses.filter((currentExpense) => {
+          return currentExpense.id !== expense.id;
+        });
+        saveExpenses();
+        updateUI();
+      }
     });
 
     editBtn.addEventListener("click", () => {
@@ -78,10 +93,15 @@ function calculateTotal() {
   const totalAmount = expenses.reduce(function (sum, expense) {
     return sum + expense.amount;
   }, 0);
-  total.textContent = `₦${totalAmount.toLocaleString()}`;
+  total.textContent = `${formatCurrency(totalAmount)}`;
 }
 
 function calculateCategoryTotals() {
+  if (expenses.length === 0) {
+    categorySummary.innerHTML = "<p>No category data yet.</p>";
+    return;
+  }
+  categorySummary.innerHTML = "";
   const categoryTotals = expenses.reduce((totals, expense) => {
     if (totals[expense.category]) {
       totals[expense.category] += expense.amount;
@@ -90,7 +110,31 @@ function calculateCategoryTotals() {
     }
     return totals;
   }, {});
+  Object.entries(categoryTotals).forEach((item) => {
+    const [category, amount] = item;
+    const paragraph = document.createElement("p");
+    paragraph.textContent = `${category}: ${formatCurrency(amount)}`;
+    categorySummary.appendChild(paragraph);
+  });
 }
+
+clearExpenses.addEventListener("click", () => {
+  if (confirm("Delete all expenses?")) {
+    expenses = [];
+
+    saveExpenses();
+
+    updateUI();
+  }
+});
+
+searchExpense.addEventListener("input", (event) => {
+  const searchTerm = event.target.value.toLowerCase();
+  const filteredExpenses = expenses.filter((expense) => {
+    return expense.name.toLowerCase().includes(searchTerm);
+  });
+  renderExpenses(filteredExpenses);
+});
 
 addExpense.addEventListener("click", () => {
   if (expenseName.value.trim() === "") {
@@ -136,6 +180,7 @@ addExpense.addEventListener("click", () => {
   expenseAmount.value = "";
   category.value = "Food";
 
-  getExpenses();
   updateUI();
 });
+getExpenses();
+updateUI();
